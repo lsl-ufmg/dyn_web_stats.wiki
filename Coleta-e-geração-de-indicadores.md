@@ -21,7 +21,7 @@ ruby bin/dyn_web_stats crawl -n mapaweb_nova
 ruby script.rb
 ```
 
-Este script irá gerar entradas no arquivo out.csv. Como otimização ele salva em uma base local o que já foi calculado, então somente os dados mais novos serão escritos no arquivo. Se for necessário gerar os dados do zero basta remover todos os dumps da pasta com ``rm *.dump`` e executar o script de novo.
+Este script irá gerar entradas nos arquivos out.csv e temporal.csv. Como otimização ele salva em uma base local o que já foi calculado, então somente os dados mais novos serão escritos no arquivo. Se for necessário gerar os dados do zero basta remover todos os dumps da pasta com ``rm *.dump`` e executar o script de novo.
 
 ### Indicadores W3C
 
@@ -43,4 +43,10 @@ Este arquivo contém o número de erros e warnings por página coletada. Como s�
 ruby group.rb w3c.csv
 ```
 
-Após todas estas execuções teremos os dois arquivos utilizados no dashboard: ``out.csv`` e ``group.csv``.
+Finalmente podemos executar o script que irá calcular tamanho médio e total de páginas por domínio:
+
+```Bash
+ruby group_size.rb temporal.csv
+```
+
+Após todas estas execuções teremos os dois arquivos utilizados no dashboard: ``out.csv``, ``group_size.csv`` e ``group.csv``.
